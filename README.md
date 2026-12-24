@@ -1,6 +1,6 @@
 # StudyCards — Flashcard di studio con Google AI Studio
 
-Applicazione web in **Node.js + HTML/CSS/JS vanilla** che genera flashcard di studio su
+Applicazione web in **Node.js + HTML/CSS/JS** che genera flashcard di studio su
 qualsiasi argomento usando **Gemini** (Google AI Studio). Porting web del progetto originale
 in Java + Swing, senza dipendenze npm, senza database e senza account.
 
@@ -20,7 +20,7 @@ completi tutte senza errori.
 - Fine sessione quando un giro viene completato senza errori
 - Riepilogo finale: carte studiate, giri, risposte giuste al primo colpo, errori e precisione
 - Libreria ed editor dei mazzi: mazzo di esempio, mazzi generati e mazzi manuali; carte aggiunte, modificate o eliminate
-- Salvataggio locale dei mazzi in `data/mazzi.json` (nessun database)
+- Salvataggio locale dei mazzi in `data/mazzi.json` 
 - Scorciatoie da tastiera: Spazio/Invio gira la carta, `G`/`2` Giusta, `S`/`1` Sbagliata
 - Interfaccia responsive e accessibile (ARIA, dialoghi nativi, focus visibile)
 
@@ -36,9 +36,7 @@ Non servono `npm install` né altre dipendenze: il progetto usa solo moduli nati
 ## 🚀 Installazione
 
 ```bash
-git clone <URL del nuovo repository>
-cd studycards_html
-cp config.properties.example config.properties
+git clone https://github.com/aleex616/StudyCardsJS
 ```
 
 Apri poi `config.properties` e inserisci la tua API key in `api.key` (e, se vuoi, cambia
@@ -64,8 +62,7 @@ Per lo sviluppo con riavvio automatico: `npm run dev`.
 - **Windows**: doppio clic su `exec/avvia-windows.bat`
 
 Gli script controllano che Node.js 18+ sia installato, avviano il server e aprono il browser
-appena è pronto. L'indirizzo è sempre `http://localhost:3000` (equivalente:
-`http://127.0.0.1:3000`).
+appena è pronto. L'indirizzo è sempre `http://localhost:3000`
 
 ## 📁 Struttura dei file
 
@@ -97,11 +94,3 @@ studycards_html/
     ├── .gitkeep
     └── mazzi.json            # mazzi salvati (generato a runtime, ignorato da Git)
 ```
-
-## 🔒 Note su configurazione e sicurezza
-
-- `config.properties` contiene la chiave API ed è escluso da Git: non condividerlo e non pubblicarlo.
-- La chiave resta solo sul server e non viene mai inviata al browser.
-- Se una chiave viene esposta, revocala su Google AI Studio e generane una nuova.
-- Gli allegati inviati a Gemini non vengono salvati su disco: restano in memoria e vengono usati solo per la generazione.
-- I dati salvati in locale sono soltanto i mazzi in `data/mazzi.json`.
