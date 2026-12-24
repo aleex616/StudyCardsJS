@@ -1,0 +1,405 @@
+[
+  {
+    "id": "cc84c2f3-7820-4429-b995-6674d765a6e1",
+    "titolo": "I lipidi",
+    "argomento": "i lipidi",
+    "descrizione": "Mazzo generato con Gemini (20 carte).",
+    "fonte": "gemini",
+    "creatoIl": "2026-12-23T17:50:56.812Z",
+    "solaLettura": false,
+    "carte": [
+      {
+        "id": "2a340311-bbba-4511-b4ba-c1d2eab15c72",
+        "domanda": "Cosa sono i lipidi?",
+        "risposta": "Sono biomolecole idrofobiche insolubili in acqua e solubili in solventi organici apolari.",
+        "suggerimento": ""
+      },
+      {
+        "id": "ac664ed6-e257-4e47-9080-4407cef17eec",
+        "domanda": "Qual è la principale funzione energetica dei lipidi?",
+        "risposta": "Forniscono una riserva energetica a lungo termine, garantendo circa 9 kcal per grammo.",
+        "suggerimento": ""
+      },
+      {
+        "id": "2013e71b-8e76-4b3b-9d26-95185f78499d",
+        "domanda": "Da cosa è formato un trigliceride?",
+        "risposta": "Da una molecola di glicerolo legata a tre catene di acidi grassi.",
+        "suggerimento": ""
+      },
+      {
+        "id": "eb2af55c-3c46-44e6-a766-d214cbe176a7",
+        "domanda": "Qual è la differenza tra acidi grassi saturi e insaturi?",
+        "risposta": "I saturi hanno solo legami singoli C-C, gli insaturi contengono uno o più doppi legami.",
+        "suggerimento": ""
+      },
+      {
+        "id": "ac224524-cd00-4584-b269-d085dc612442",
+        "domanda": "Perché gli oli vegetali sono liquidi a temperatura ambiente?",
+        "risposta": "Perché sono ricchi di acidi grassi insaturi i cui doppi legami impediscono l'impacchettamento.",
+        "suggerimento": ""
+      },
+      {
+        "id": "e3f397da-5451-49cf-83bc-157242f7a92c",
+        "domanda": "Da cosa è composto un fosfolipide?",
+        "risposta": "Da una testa idrofila con un gruppo fosfato e due code idrofobiche di acidi grassi.",
+        "suggerimento": ""
+      },
+      {
+        "id": "77640460-10cb-4e5a-9711-a3aba23c1472",
+        "domanda": "Qual è la funzione principale dei fosfolipidi?",
+        "risposta": "Costituiscono la struttura di base a doppio strato di tutte le membrane cellulari.",
+        "suggerimento": ""
+      },
+      {
+        "id": "789ef780-9faf-4447-96c3-973478024249",
+        "domanda": "Cos'è il colesterolo?",
+        "risposta": "È uno steroide essenziale per la fluidità di membrana e precursore di ormoni e vitamina D.",
+        "suggerimento": ""
+      },
+      {
+        "id": "f345ac45-efa8-4b5f-bfaf-8952f70ef33b",
+        "domanda": "Cosa sono gli acidi grassi essenziali?",
+        "risposta": "Lipidi che l'organismo non sa sintetizzare e deve assumere con il cibo, come Omega-3 e Omega-6.",
+        "suggerimento": ""
+      },
+      {
+        "id": "417d2074-8840-42b1-8838-a837d435c186",
+        "domanda": "Qual è la funzione delle cere negli organismi viventi?",
+        "risposta": "Svolgono una funzione protettiva e impermeabilizzante su pelle, piume, foglie e frutti.",
+        "suggerimento": ""
+      },
+      {
+        "id": "3a56984b-5759-4870-9513-214a3b9aa932",
+        "domanda": "Da cosa è caratterizzata la struttura chimica degli steroidi?",
+        "risposta": "Da uno scheletro molecolare composto da quattro anelli di carbonio fusi insieme.",
+        "suggerimento": ""
+      },
+      {
+        "id": "bd12b604-0a4f-47dc-a0e1-3ccffa555fa3",
+        "domanda": "Cosa sono le lipoproteine?",
+        "risposta": "Complessi formati da lipidi e proteine che permettono il trasporto dei grassi nel sangue.",
+        "suggerimento": ""
+      },
+      {
+        "id": "d9442189-f7b9-4570-bb6b-f134490595ca",
+        "domanda": "Qual è la funzione delle lipoproteine HDL?",
+        "risposta": "Rimuovono il colesterolo in eccesso dai tessuti trasportandolo al fegato per l'eliminazione.",
+        "suggerimento": ""
+      },
+      {
+        "id": "ad6c1884-88cf-4235-8b3f-8005d9a70acb",
+        "domanda": "Qual è il rischio associato a un livello elevato di LDL?",
+        "risposta": "Può causare il deposito di colesterolo nelle arterie, aumentando il rischio di placche aterosclerotiche.",
+        "suggerimento": ""
+      },
+      {
+        "id": "48c59f04-c1d8-40e3-b49a-485db7818e6a",
+        "domanda": "Cosa sono i glicolipidi?",
+        "risposta": "Lipidi legati a carboidrati, presenti sulla superficie esterna della membrana cellulare per il riconoscimento.",
+        "suggerimento": ""
+      },
+      {
+        "id": "ba4c7934-6ff1-4ece-91af-680d13d59c79",
+        "domanda": "In cosa consiste la saponificazione?",
+        "risposta": "È la reazione tra un trigliceride e una base forte che produce glicerolo e sali di acidi grassi (sapone).",
+        "suggerimento": ""
+      },
+      {
+        "id": "b6852fe8-8448-4511-b571-d7136ab9fd6d",
+        "domanda": "Cosa sono i grassi trans o idrogenati?",
+        "risposta": "Grassi insaturi modificati chimicamente con idrogeno per renderli solidi e prolungarne la conservazione.",
+        "suggerimento": ""
+      },
+      {
+        "id": "01e22c1a-49f3-466a-9a6e-5b9550bbb4ef",
+        "domanda": "Qual è il ruolo della bile nella digestione dei lipidi?",
+        "risposta": "Emulsiona i grassi nel tenue, riducendoli in microgocce per facilitare l'azione degli enzimi.",
+        "suggerimento": ""
+      },
+      {
+        "id": "321c0803-9b7f-48fa-8f9b-125968844077",
+        "domanda": "Quali enzimi sono responsabili della digestione dei lipidi?",
+        "risposta": "Le lipasi, che scindono i trigliceridi in glicerolo e acidi grassi liberi.",
+        "suggerimento": ""
+      },
+      {
+        "id": "d69d83ff-3199-43f2-a7f5-77e2ba3e9500",
+        "domanda": "Qual è la funzione isolante del tessuto adiposo?",
+        "risposta": "Agisce come isolante termico per evitare la perdita di calore e protegge gli organi da urti meccanici.",
+        "suggerimento": ""
+      }
+    ]
+  },
+  {
+    "id": "31341957-e380-43fd-a67d-da5b87c691d0",
+    "titolo": "bnj",
+    "argomento": "bhj",
+    "descrizione": "Mazzo creato a mano, carta per carta.",
+    "fonte": "manuale",
+    "creatoIl": "2026-12-23T17:56:42.072Z",
+    "solaLettura": false,
+    "carte": []
+  },
+  {
+    "id": "f16f47ce-7647-43c6-8bcc-fee0c2911ab2",
+    "titolo": "Gemini Generated Image s3cup8s3cup8s3cu",
+    "argomento": "Materiale: Gemini_Generated_Image_s3cup8s3cup8s3cu.jpeg",
+    "descrizione": "Mazzo generato con Gemini da «Gemini_Generated_Image_s3cup8s3cup8s3cu.jpeg» (20 carte).",
+    "fonte": "gemini",
+    "creatoIl": "2026-12-23T18:18:46.001Z",
+    "solaLettura": false,
+    "carte": [
+      {
+        "id": "b1d9e9c3-76f9-4916-8cd2-820b5b765f1d",
+        "domanda": "Qual è la frequenza massima supportata dal cavo Cat 5?",
+        "risposta": "La frequenza massima è di 100 MHz.",
+        "suggerimento": ""
+      },
+      {
+        "id": "0b340b63-2301-4c2c-9d0e-2bc6a04692fa",
+        "domanda": "Qual è la velocità massima del cavo Cat 5?",
+        "risposta": "La velocità massima è di 100 Mbps.",
+        "suggerimento": ""
+      },
+      {
+        "id": "c70eb835-aa51-43b2-bd0a-6529c17546e7",
+        "domanda": "Qual è la nota principale riguardante il cavo Cat 5?",
+        "risposta": "Il cavo Cat 5 è considerato obsoleto.",
+        "suggerimento": ""
+      },
+      {
+        "id": "eb6140d7-10c4-4fa8-9663-15ada79bcd28",
+        "domanda": "Qual è la velocità massima supportata dal cavo Cat 5e?",
+        "risposta": "La velocità massima è di 1 Gbps.",
+        "suggerimento": ""
+      },
+      {
+        "id": "fe879e0e-b1a9-4486-8b91-87225e54f6c1",
+        "domanda": "Come viene descritto il cavo Cat 5e nelle note?",
+        "risposta": "Viene descritto come standard base economico.",
+        "suggerimento": ""
+      },
+      {
+        "id": "491dadb4-eb40-4a7c-b2ae-0ebfa85fb12a",
+        "domanda": "Qual è la frequenza massima di un cavo Cat 6?",
+        "risposta": "La frequenza massima è di 250 MHz.",
+        "suggerimento": ""
+      },
+      {
+        "id": "4305c89a-6b79-4674-935f-36f53cdc0a2b",
+        "domanda": "Qual è la lunghezza massima a velocità massima per il cavo Cat 6?",
+        "risposta": "La lunghezza va da 37 a 55 metri (100 m a 1 Gbps).",
+        "suggerimento": ""
+      },
+      {
+        "id": "b89c5059-1fd8-4b64-b106-d06f0dd7ba26",
+        "domanda": "Per quale ambito è considerato un ottimo compromesso il cavo Cat 6?",
+        "risposta": "È un ottimo compromesso per l'uso in casa e ufficio.",
+        "suggerimento": ""
+      },
+      {
+        "id": "79204569-18f1-4429-825a-fbe08cd1d140",
+        "domanda": "Qual è la schermatura tipica del cavo Cat 6?",
+        "risposta": "La schermatura tipica è U/UTP (anche F/UTP).",
+        "suggerimento": ""
+      },
+      {
+        "id": "ac9806ee-df11-432e-a003-1f8ed2e78573",
+        "domanda": "Qual è la frequenza massima supportata dal cavo Cat 6A?",
+        "risposta": "La frequenza massima è di 500 MHz.",
+        "suggerimento": ""
+      },
+      {
+        "id": "3ce19e91-065f-434f-9a30-e5077b8a6cd0",
+        "domanda": "Qual è la lunghezza massima del cavo Cat 6A alla massima velocità?",
+        "risposta": "La lunghezza massima è di 100 metri.",
+        "suggerimento": ""
+      },
+      {
+        "id": "4e6d0cee-0700-4b74-90cf-7df30eed0073",
+        "domanda": "Qual è l'utilizzo ideale indicato per il cavo Cat 6A?",
+        "risposta": "È ideale per cablaggi strutturati futuri.",
+        "suggerimento": ""
+      },
+      {
+        "id": "049e26e0-a701-474d-b17f-d71528dad454",
+        "domanda": "Qual è la misura AWG dei conduttori del cavo Cat 6A?",
+        "risposta": "La misura AWG dei conduttori è 23.",
+        "suggerimento": ""
+      },
+      {
+        "id": "6e07deb3-04f8-4614-b828-402d8c6a610c",
+        "domanda": "Qual è la frequenza massima di un cavo Cat 7?",
+        "risposta": "La frequenza massima è di 600 MHz.",
+        "suggerimento": ""
+      },
+      {
+        "id": "a88ea060-f08a-4a62-8f55-9dc7877529e7",
+        "domanda": "Qual è la schermatura tipica di un cavo Cat 7?",
+        "risposta": "La schermatura tipica è S/FTP.",
+        "suggerimento": ""
+      },
+      {
+        "id": "267b81ed-5843-4945-93a0-fa76b8736715",
+        "domanda": "Quale requisito fondamentale richiede il cavo Cat 7?",
+        "risposta": "Richiede una messa a terra corretta.",
+        "suggerimento": ""
+      },
+      {
+        "id": "39c08fd5-89c5-479f-b53d-5e28816172de",
+        "domanda": "Qual è la frequenza massima raggiunta dal cavo Cat 8?",
+        "risposta": "La frequenza massima è di 2000 MHz.",
+        "suggerimento": ""
+      },
+      {
+        "id": "803a23b2-2146-4d04-81cf-f62ee09b6a1b",
+        "domanda": "Qual è la velocità massima supportata dal cavo Cat 8?",
+        "risposta": "La velocità massima è di 25 / 40 Gbps.",
+        "suggerimento": ""
+      },
+      {
+        "id": "428d222a-6f1b-4f7c-b1aa-8a30d61325ec",
+        "domanda": "Qual è la lunghezza massima a velocità massima per il cavo Cat 8?",
+        "risposta": "La lunghezza massima è di 30 metri.",
+        "suggerimento": ""
+      },
+      {
+        "id": "8b8223a1-2564-4b02-adfa-4103cb316120",
+        "domanda": "In quali contesti è indicato l'uso del cavo Cat 8?",
+        "risposta": "È indicato solo per server e data center.",
+        "suggerimento": ""
+      }
+    ]
+  },
+  {
+    "id": "3654f1a5-121a-429a-9adb-074a420bcb9d",
+    "titolo": "Cavi Ethernet",
+    "argomento": "Materiale: Cavi Ethernet .pdf",
+    "descrizione": "Mazzo generato con Gemini da «Cavi Ethernet .pdf» (20 carte).",
+    "fonte": "gemini",
+    "creatoIl": "2026-12-24T10:19:56.991Z",
+    "solaLettura": false,
+    "carte": [
+      {
+        "id": "81f6be9a-36e5-404b-89b8-16df575c444e",
+        "domanda": "Che cos'è un cavo Ethernet?",
+        "risposta": "È un cavo di rete utilizzato per collegare dispositivi all'interno di una rete locale (LAN).",
+        "suggerimento": ""
+      },
+      {
+        "id": "e10e2f7a-4239-4605-b0f7-a2e7fbb98dae",
+        "domanda": "Come trasporta i dati un cavo Ethernet?",
+        "risposta": "Trasporta i dati sotto forma di impulsi elettrici attraverso fili di rame.",
+        "suggerimento": ""
+      },
+      {
+        "id": "c61c19c6-fd7d-4b42-9411-8df38874e3cb",
+        "domanda": "Quanti fili di rame contiene un cavo Ethernet standard?",
+        "risposta": "Contiene 8 fili di rame isolati raggruppati in 4 coppie intrecciate (twisted pair).",
+        "suggerimento": ""
+      },
+      {
+        "id": "9c11654f-8d4d-445a-8500-3c8052b08924",
+        "domanda": "Qual è la funzione dell'intreccio delle coppie nei cavi Ethernet?",
+        "risposta": "Serve a cancellare fisicamente i campi elettromagnetici generati dal passaggio della corrente.",
+        "suggerimento": ""
+      },
+      {
+        "id": "f707cfeb-f237-410d-99f2-30860751f6a4",
+        "domanda": "Quali sono le caratteristiche principali del cavo Cat 5?",
+        "risposta": "Supporta frequenze fino a 100 MHz, velocità fino a 100 Mbps ed è uno standard ormai obsoleto.",
+        "suggerimento": ""
+      },
+      {
+        "id": "27711d3a-734e-4fc2-83a9-f57200c48c02",
+        "domanda": "Qual è la velocità massima supportata da un cavo Cat 5e?",
+        "risposta": "Supporta una frequenza di 100 MHz e raggiunge velocità fino a 1 Gbps.",
+        "suggerimento": ""
+      },
+      {
+        "id": "99b41a76-d539-4259-94ea-78975ac850ad",
+        "domanda": "Che cos'è la spline presente nei cavi Cat 6?",
+        "risposta": "È un separatore longitudinale in plastica a forma di croce che tiene distanziate le 4 coppie.",
+        "suggerimento": ""
+      },
+      {
+        "id": "a54c2953-3270-4d5c-8929-1e64caa486f7",
+        "domanda": "Qual è la differenza di frequenza tra Cat 6 e Cat 6A?",
+        "risposta": "Il Cat 6 lavora fino a 250 MHz, mentre il Cat 6A raddoppia la frequenza fino a 500 MHz.",
+        "suggerimento": ""
+      },
+      {
+        "id": "0c3b6a3d-afd3-4076-92e2-bd3b8c4fffd9",
+        "domanda": "Quali prestazioni offre un cavo Cat 7?",
+        "risposta": "Supporta una frequenza di 600 MHz e una velocità di 10 Gbps con schermature complesse.",
+        "suggerimento": ""
+      },
+      {
+        "id": "4e77265f-0d9a-4b78-9d3b-c9149f56d668",
+        "domanda": "Qual è la velocità e la distanza massima gestita da un cavo Cat 8?",
+        "risposta": "Raggiunge velocità di 25/40 Gbps con frequenza di 2000 MHz per una distanza massima di 30 metri.",
+        "suggerimento": ""
+      },
+      {
+        "id": "7d92f9ef-7657-4733-8174-85bfdf026d25",
+        "domanda": "Che cos'è la diafonia o crosstalk?",
+        "risposta": "È un'interferenza interna che avviene nel cavo stesso o tra cavi posati in fasci stretti.",
+        "suggerimento": ""
+      },
+      {
+        "id": "783fe44e-9d7c-4935-a403-ba7f643fa158",
+        "domanda": "Perché occorre mantenere l'intreccio dei fili fino al connettore RJ45?",
+        "risposta": "Perché srotolarli troppo annulla la protezione dai disturbi e dalle interferenze.",
+        "suggerimento": ""
+      },
+      {
+        "id": "cc1e0dc4-6fc1-455d-804c-0c9c1ef42daf",
+        "domanda": "Perché è sconsigliato l'uso di cavi in alluminio rivestito di rame (CCA)?",
+        "risposta": "Perché i cavi CCA disperdono più segnale rispetto a quelli in rame puro al 100%.",
+        "suggerimento": ""
+      },
+      {
+        "id": "3ba47023-bcab-40b3-84e5-905d444ac138",
+        "domanda": "Da cosa sono causate le interferenze esterne EMI e RFI?",
+        "risposta": "Sono causate da disturbi elettrici o radio di fili della corrente, trasformatori, elettrodomestici o neon.",
+        "suggerimento": ""
+      },
+      {
+        "id": "b4c6f435-c109-43c5-bdb5-7c24f68e46f2",
+        "domanda": "Qual è la caratteristica della schermatura U/UTP?",
+        "risposta": "È un cavo non schermato, ideale in casa se posizionato lontano dai cavi elettrici.",
+        "suggerimento": ""
+      },
+      {
+        "id": "0af3700c-aa14-4738-96bd-7f84b8074b25",
+        "domanda": "In cosa consiste la schermatura S/FTP?",
+        "risposta": "È una doppia schermatura che protegge sia l'intero cavo sia ogni singola coppia di fili.",
+        "suggerimento": ""
+      },
+      {
+        "id": "593a2817-29b2-40da-a764-564d9ae97596",
+        "domanda": "Come devono incrociarsi i cavi di rete e i fili della corrente?",
+        "risposta": "Se devono incrociarsi, bisogna farlo a 90 gradi (a croce) per ridurre i disturbi.",
+        "suggerimento": ""
+      },
+      {
+        "id": "890ca7ad-65aa-4c10-bf88-3f0670d2da8f",
+        "domanda": "Cosa succede se non si collega la messa a terra di un cavo schermato?",
+        "risposta": "Il cavo fa da antenna e peggiora il segnale anziché proteggerlo.",
+        "suggerimento": ""
+      },
+      {
+        "id": "62eba00b-e922-4860-9ea8-4dfa6e087629",
+        "domanda": "Perché bisogna evitare di piegare eccessivamente un cavo Ethernet?",
+        "risposta": "Perché schiacciare i fili interni con curve secche ad angolo retto fa calare la velocità.",
+        "suggerimento": ""
+      },
+      {
+        "id": "bd70d03c-2137-4cdf-8aaa-0b25e0348760",
+        "domanda": "Con quale connettore vengono terminati i cavi Ethernet?",
+        "risposta": "Vengono quasi sempre terminati alle estremità con connettori RJ45.",
+        "suggerimento": ""
+      }
+    ]
+  }
+]

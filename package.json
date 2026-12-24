@@ -1,0 +1,14 @@
+{
+  "name": "studycards-web",
+  "version": "2.0.0",
+  "private": true,
+  "description": "StudyCards - flashcard di studio generate con Gemini, porting web del progetto Java (Node.js + HTML/CSS/JS, senza dipendenze esterne).",
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  }
+}

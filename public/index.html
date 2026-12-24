@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="StudyCards: flashcard di studio generate con Gemini da un argomento o da immagini e PDF, con ripasso degli errori e flip 3D." />
+    <meta name="theme-color" content="#ece6da" />
+    <title>StudyCards — Flashcard di studio</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script type="module" src="/js/app.js"></script>
+  </head>
+  <body>
+    <a class="salta-al-contenuto" href="#contenuto">Salta al contenuto</a>
+
+    <header class="testata">
+      <div class="testata__interna">
+        <a class="marchio" href="/" id="marchio" aria-label="StudyCards — torna ai mazzi">
+          <svg class="marchio__segno" viewBox="0 0 32 38" width="26" height="31" aria-hidden="true" focusable="false">
+            <rect x="1.5" y="1.5" width="29" height="35" rx="3" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M7 11h18M7 17h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <path class="marchio__accento" d="M7 25h9" fill="none" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
+          <span class="marchio__testo">StudyCards</span>
+        </a>
+        <p class="stato-llm" id="stato-llm" data-stato="verifica" role="status">Verifica configurazione…</p>
+      </div>
+    </header>
+
+    <main id="contenuto" class="contenuto" tabindex="-1">
+      <noscript>
+        <p class="avviso-noscript">
+          StudyCards funziona con JavaScript attivo: abilitalo nel browser e ricarica la pagina.
+        </p>
+      </noscript>
+
+      <!-- ============================== VISTA MAZZI ============================== -->
+      <section class="vista" id="vista-mazzi" aria-labelledby="titolo-pagina">
+        <div class="intestazione-pagina">
+          <p class="sopratitolo">Flashcard di studio</p>
+          <h1 id="titolo-pagina">Studia una carta alla volta.</h1>
+          <p class="introduzione">
+            Scrivi un argomento oppure carica un'immagine o un PDF: Gemini legge il
+            materiale, prepara il mazzo e tu ripassi le carte sbagliate finché non le sai tutte.
+          </p>
+        </div>
+
+        <div class="griglia-libreria">
+          <!-- Generazione -->
+          <section class="pannello" aria-labelledby="titolo-genera">
+            <p class="sopratitolo">01 — Genera</p>
+            <h2 id="titolo-genera">Nuovo mazzo</h2>
+
+            <form id="form-genera" class="modulo" novalidate>
+              <div class="campo">
+                <label for="argomento">Argomento <span class="facoltativo">facoltativo se alleghi un file</span></label>
+                <input
+                  id="argomento"
+                  name="argomento"
+                  type="text"
+                  maxlength="120"
+                  placeholder="Es. la fotosintesi"
+                  autocomplete="off"
+                  aria-describedby="aiuto-argomento"
+                />
+                <p class="aiuto" id="aiuto-argomento">
+                  Il tema su cui Gemini scriverà domande e risposte. Puoi lasciarlo vuoto
+                  se alleghi un'immagine o un PDF.
+                </p>
+              </div>
+
+              <div class="campo campo--stretto">
+                <label for="numero-carte">Numero di carte</label>
+                <input
+                  id="numero-carte"
+                  name="numeroCarte"
+                  type="number"
+                  inputmode="numeric"
+                  min="5"
+                  max="40"
+                  step="1"
+                  value="20"
+                  aria-describedby="aiuto-numero"
+                  required
+                />
+                <p class="aiuto" id="aiuto-numero">Da 5 a 40.</p>
+              </div>
+
+              <div class="campo campo--allegati">
+                <label for="allegati-genera">Materiale <span class="facoltativo">facoltativo</span></label>
+                <p class="aiuto" id="aiuto-allegati">
+                  Allega fino a 3 immagini (PNG, JPG, WebP) o documenti PDF, massimo 8 MB
+                  ciascuno. Gemini legge il contenuto e prepara le flashcard.
+                </p>
+                <div class="riga-file">
+                  <label class="bottone bottone--secondario" for="allegati-genera">Scegli immagini o PDF…</label>
+                  <input
+                    class="solo-lettori"
+                    id="allegati-genera"
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp,application/pdf"
+                    multiple
+                    aria-describedby="aiuto-allegati"
+                  />
+                  <span class="aiuto aiuto--file" id="stato-allegati">Nessun file selezionato</span>
+                </div>
+                <ul class="elenco-allegati" id="elenco-allegati-genera" aria-live="polite"></ul>
+                <button type="button" class="bottone bottone--testo" id="rimuovi-allegati" hidden>
+                  Rimuovi tutti gli allegati
+                </button>
+              </div>
+
+              <button type="submit" class="bottone bottone--primario bottone--largo" id="bottone-genera">
+                Genera flashcard
+              </button>
+
+              <p class="messaggio-modulo" id="messaggio-genera" role="status" aria-live="polite"></p>
+            </form>
+
+            <p class="avviso-configurazione" id="avviso-configurazione" hidden></p>
+
+            <div class="separatore" role="presentation"><span>oppure</span></div>
+
+            <p class="testo-manuale">
+              Vuoi scrivere le carte una per una?
+            </p>
+            <button type="button" class="bottone bottone--secondario bottone--largo" id="apri-nuovo-mazzo">
+              Crea un mazzo manuale
+            </button>
+          </section>
+
+          <!-- Libreria -->
+          <section class="pannello pannello--libreria" aria-labelledby="titolo-libreria">
+            <div class="intestazione-sezione">
+              <div>
+                <p class="sopratitolo">02 — Libreria</p>
+                <h2 id="titolo-libreria">I tuoi mazzi</h2>
+              </div>
+              <p class="conteggio-mazzi" id="conteggio-mazzi"></p>
+            </div>
+
+            <p class="messaggio-sezione" id="messaggio-libreria" role="status" aria-live="polite"></p>
+
+            <ul class="elenco-mazzi" id="elenco-mazzi" aria-live="polite">
+              <li class="voce-in-attesa">Caricamento dei mazzi…</li>
+            </ul>
+          </section>
+        </div>
+      </section>
+
+      <!-- ============================== VISTA STUDIO ============================= -->
+      <section class="vista" id="vista-studio" aria-labelledby="titolo-mazzo" hidden>
+        <div class="barra-studio">
+          <button type="button" class="bottone bottone--testo" id="bottone-torna">← Mazzi</button>
+          <div class="barra-studio__titolo">
+            <p class="sopratitolo" id="origine-mazzo"></p>
+            <h1 id="titolo-mazzo"></h1>
+          </div>
+        </div>
+
+        <div class="avanzamento" id="avanzamento">
+          <p class="avanzamento__etichetta" id="etichetta-contatore">—</p>
+          <div
+            class="barra-progresso"
+            id="barra-progresso"
+            role="progressbar"
+            aria-label="Avanzamento nel giro"
+            aria-valuemin="0"
+            aria-valuemax="1"
+            aria-valuenow="0"
+          >
+            <span class="barra-progresso__riempimento" id="barra-progresso-riempimento"></span>
+          </div>
+        </div>
+
+        <p class="annuncio" id="annuncio-studio" role="status" aria-live="polite"></p>
+
+        <div class="palco-studio" id="palco-studio">
+          <div
+            class="carta"
+            id="carta"
+            role="button"
+            tabindex="0"
+            aria-label="Flashcard: premi Spazio o Invio per girarla"
+          >
+            <div class="carta__interno" id="carta-interno">
+              <article class="carta__faccia carta__fronte" id="faccia-fronte">
+                <header class="carta__testata">
+                  <span class="carta__lato">Domanda</span>
+                  <span class="carta__riferimento" id="riferimento-fronte"></span>
+                </header>
+                <div class="carta__testo" id="testo-fronte"></div>
+                <footer class="carta__piede">
+                  Clicca la carta o premi <kbd>Spazio</kbd> per girarla
+                </footer>
+              </article>
+
+              <article class="carta__faccia carta__retro" id="faccia-retro" aria-hidden="true">
+                <header class="carta__testata">
+                  <span class="carta__lato">Risposta</span>
+                  <span class="carta__riferimento" id="riferimento-retro"></span>
+                </header>
+                <div class="carta__testo carta__testo--risposta" id="testo-retro"></div>
+                <footer class="carta__piede">Clicca di nuovo per tornare alla domanda</footer>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Riepilogo finale -->
+        <section class="riepilogo" id="riepilogo" aria-labelledby="titolo-riepilogo" hidden>
+          <p class="sopratitolo">Sessione conclusa</p>
+          <h2 id="titolo-riepilogo">Hai completato tutte le carte.</h2>
+          <p class="riepilogo__frase" id="riepilogo-frase"></p>
+
+          <dl class="riepilogo__dati">
+            <div>
+              <dt>Carte studiate</dt>
+              <dd id="riepilogo-carte">0</dd>
+            </div>
+            <div>
+              <dt>Giri totali</dt>
+              <dd id="riepilogo-giri">0</dd>
+            </div>
+            <div>
+              <dt>Giuste al primo colpo</dt>
+              <dd id="riepilogo-giuste">0</dd>
+            </div>
+            <div>
+              <dt>Errori totali</dt>
+              <dd id="riepilogo-errori">0</dd>
+            </div>
+          </dl>
+
+          <p class="riepilogo__nota" id="riepilogo-nota"></p>
+
+          <div class="riepilogo__azioni">
+            <button type="button" class="bottone bottone--primario" id="bottone-riprova">Studia di nuovo</button>
+            <button type="button" class="bottone bottone--secondario" id="bottone-torna-riepilogo">Torna ai mazzi</button>
+          </div>
+        </section>
+
+        <!-- Azioni di valutazione -->
+        <div class="azioni-studio" id="azioni-studio">
+          <button type="button" class="bottone bottone--sbagliata" id="bottone-sbagliata">
+            <span>Sbagliata</span>
+            <kbd>S</kbd>
+          </button>
+          <button type="button" class="bottone bottone--giusta" id="bottone-giusta">
+            <span>Giusta</span>
+            <kbd>G</kbd>
+          </button>
+        </div>
+
+        <!-- Mazzo vuoto -->
+        <section class="studio-vuoto" id="studio-vuoto" hidden aria-labelledby="titolo-studio-vuoto">
+          <p class="sopratitolo">Mazzo vuoto</p>
+          <h2 id="titolo-studio-vuoto">Questo mazzo non ha ancora carte.</h2>
+          <p class="introduzione">Aggiungi la prima carta dalla libreria: potrai scegliere domanda, risposta e suggerimento.</p>
+          <button type="button" class="bottone bottone--primario" id="bottone-aggiungi-da-vuoto">Aggiungi una carta</button>
+        </section>
+      </section>
+    </main>
+
+    <footer class="piede">
+      <div class="piede__interno">
+        <p>StudyCards 2.0 · Progetto scolastico</p>
+        <p>Node.js, HTML, CSS e JavaScript · nessuna libreria esterna</p>
+      </div>
+    </footer>
+
+    <!-- ========================= EDITOR DELLE CARTE (pannello laterale) ========================= -->
+    <dialog class="pannello-laterale" id="pannello-carte" aria-labelledby="titolo-pannello-carte">
+      <header class="pannello-laterale__testa">
+        <div>
+          <p class="sopratitolo">Editor</p>
+          <h2 id="titolo-pannello-carte">Carte del mazzo</h2>
+          <p class="pannello-laterale__sottotitolo" id="sottotitolo-pannello-carte"></p>
+        </div>
+        <button type="button" class="bottone bottone--testo" id="chiudi-pannello-carte">Chiudi</button>
+      </header>
+
+      <p class="messaggio-sezione" id="messaggio-editor" role="status" aria-live="polite"></p>
+
+      <div class="pannello-laterale__corpo">
+        <ul class="elenco-carte-editor" id="elenco-carte-editor"></ul>
+      </div>
+
+      <footer class="pannello-laterale__piede">
+        <button type="button" class="bottone bottone--primario bottone--largo" id="aggiungi-carta">
+          Aggiungi carta
+        </button>
+      </footer>
+    </dialog>
+
+    <!-- ========================= DIALOGO NUOVA / MODIFICA CARTA ========================= -->
+    <dialog class="dialogo" id="dialog-carta" aria-labelledby="titolo-dialog-carta">
+      <form class="modulo dialogo__modulo" id="form-carta" novalidate>
+        <p class="sopratitolo" id="occhiello-dialog-carta">Carta del mazzo</p>
+        <h2 id="titolo-dialog-carta">Nuova carta</h2>
+
+        <div class="campo">
+          <label for="carta-domanda">Domanda</label>
+          <textarea id="carta-domanda" rows="2" maxlength="500" required></textarea>
+        </div>
+
+        <div class="campo">
+          <label for="carta-risposta">Risposta</label>
+          <textarea id="carta-risposta" rows="4" maxlength="1000" required></textarea>
+        </div>
+
+        <div class="campo">
+          <label for="carta-suggerimento">Suggerimento <span class="facoltativo">facoltativo</span></label>
+          <input id="carta-suggerimento" type="text" maxlength="240" autocomplete="off" />
+          <p class="aiuto">Compare nei giri di ripasso, dopo la risposta.</p>
+        </div>
+
+        <p class="messaggio-modulo" id="messaggio-carta" role="alert"></p>
+
+        <div class="dialogo__azioni">
+          <button type="button" class="bottone bottone--testo" id="annulla-carta">Annulla</button>
+          <button type="submit" class="bottone bottone--primario" id="salva-carta">Salva carta</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- ========================= DIALOGO NUOVO MAZZO MANUALE ========================= -->
+    <dialog class="dialogo dialogo--stretto" id="dialog-nuovo-mazzo" aria-labelledby="titolo-dialog-nuovo-mazzo">
+      <form class="modulo dialogo__modulo" id="form-nuovo-mazzo" novalidate>
+        <p class="sopratitolo">Mazzo manuale</p>
+        <h2 id="titolo-dialog-nuovo-mazzo">Crea un mazzo vuoto</h2>
+        <p class="aiuto">
+          Potrai aggiungere le carte una per una, con domanda, risposta e suggerimento.
+        </p>
+
+        <div class="campo">
+          <label for="nuovo-titolo">Titolo</label>
+          <input id="nuovo-titolo" type="text" maxlength="80" autocomplete="off" placeholder="Es. Ripasso di storia" required />
+        </div>
+
+        <div class="campo">
+          <label for="nuovo-argomento">Argomento <span class="facoltativo">facoltativo</span></label>
+          <input id="nuovo-argomento" type="text" maxlength="120" autocomplete="off" placeholder="Es. Il Risorgimento" />
+        </div>
+
+        <p class="messaggio-modulo" id="messaggio-nuovo-mazzo" role="alert"></p>
+
+        <div class="dialogo__azioni">
+          <button type="button" class="bottone bottone--testo" id="annulla-nuovo-mazzo">Annulla</button>
+          <button type="submit" class="bottone bottone--primario" id="crea-mazzo">Crea mazzo</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
